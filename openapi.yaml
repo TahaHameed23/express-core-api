@@ -1,0 +1,70 @@
+openapi: 3.1.0
+info:
+    title: Express Auth API
+    description: API documentation for the Express Auth API.
+    version: 0.0.1
+
+security:
+    - bearerAuth: []
+
+components:
+    securitySchemes:
+        bearerAuth:
+            type: http
+            scheme: bearer
+            bearerFormat: JWT
+
+    schemas:
+        User:
+            type: object
+            properties:
+                id:
+                    type: string
+                    format: uuid # or cuid/ulid depending on schema
+                email:
+                    type: string
+                    format: email
+                name:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+            required:
+                - id
+                - email
+                - name
+                - createdAt
+
+        CreateUserInput:
+            type: object
+            properties:
+                email:
+                    type: string
+                    format: email
+                name:
+                    type: string
+                password:
+                    type: string
+                    format: password
+            required:
+                - email
+                - name
+                - password
+
+        AuthResponse:
+            type: object
+            properties:
+                accessToken:
+                    type: string
+                    description: Short-lived JWT access token
+                refreshToken:
+                    type: string
+                    description: Long-lived refresh token
+                user:
+                    $ref: "#/components/schemas/User"
+            required:
+                - accessToken
+                - refreshToken
